@@ -1,0 +1,5 @@
+state.json
+site_backup/
+__pycache__/
+*.db
+.env

@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="csrf-token" content="">
+    <title>المعهد القومي للاتصالات - NTI Egypt</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <!-- Navigation Header -->
+    <header class="navbar">
+        <div class="container">
+            <a href="#" class="logo-brand" data-view="landing-view">
+                <div class="logo-placeholder">[شعار المعهد القومي للاتصالات NTI]</div>
+                <span>المعهد القومي للاتصالات</span>
+            </a>
+            
+            <nav class="nav-links">
+                <a href="#" data-view="landing-view" class="nav-link active">الرئيسية</a>
+                <a href="#" data-view="courses-view" class="nav-link">البرامج التدريبية</a>
+                <a href="#contact-section" data-view="landing-view" class="nav-link">اتصل بنا</a>
+                <a href="#" data-view="student-dashboard-view" class="nav-link student-only" style="display: none;">دوراتي</a>
+                <a href="#" data-view="admin-dashboard-view" class="nav-link admin-only" style="display: none;">لوحة التحكم</a>
+            </nav>
+
+            <div class="nav-auth">
+                <button class="btn btn-outline nav-auth-guest" data-view="auth-view" data-tab="login">تسجيل الدخول</button>
+                <button class="btn btn-primary nav-auth-guest" data-view="auth-view" data-tab="register">حساب جديد</button>
+                <span id="user-display-name" class="nav-auth-user" style="display: none;"></span>
+                <button id="logout-btn" class="btn btn-outline nav-auth-user" style="display: none;">تسجيل الخروج</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Alert / Toast Container -->
+    <div id="alert-container" class="alert-container"></div>
+
+    <!-- Main Content Views Container -->
+    <main>
+        <!-- Landing Page View -->
+        <section id="landing-view" class="view-section active">
+            <!-- Hero Section -->
+            <div class="hero-section">
+                <div class="container">
+                    <div class="hero-content">
+                        <h1 class="hero-title">المعهد القومي للاتصالات (NTI)</h1>
+                        <p class="hero-subtitle">
+                            صرح مصر الرائد في تدريب وتأهيل الكوادر البشرية والشباب في مجالات اتصالات وتكنولوجيا المعلومات، الألياف الضوئية، الأمن السيبراني والذكاء الاصطناعي وفق أعلى المعايير العالمية.
+                        </p>
+                        <div class="hero-actions">
+                            <button class="btn btn-accent" data-view="courses-view">استكشف البرامج التدريبية</button>
+                            <button class="btn btn-outline nav-auth-guest" data-view="auth-view" data-tab="register" style="color: #fff; border-color: #fff;">انضم للبرامج الاحترافية</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- About Section -->
+            <div class="container mb-20">
+                <div class="section-header">
+                    <h2 class="section-title">عن المعهد القومي للاتصالات</h2>
+                    <p class="section-desc">تأسس المعهد القومي للاتصالات ليكون المركز التخصصي التابع لوزارة الاتصالات وتكنولوجيا المعلومات لتنمية وتطوير القدرات التكنولوجية والهندسية.</p>
+                </div>
+                <div class="about-grid">
+                    <div class="about-card">
+                        <h3>رؤيتنا</h3>
+                        <p>الريادة والإبداع في تقديم التدريب التخصصي والحلول الاستشارية المتقدمة لقطاع الاتصالات وتكنولوجيا المعلومات في مصر والمنطقة الإقليمية.</p>
+                    </div>
+                    <div class="about-card">
+                        <h3>رسالتنا</h3>
+                        <p>إعداد جيل متميز من المهندسين والفنيين المؤهلين بأحدث المعارف والتطبيقات العملية لتلبية احتياجات سوق العمل المحلي والدولي.</p>
+                    </div>
+                    <div class="about-card">
+                        <h3>أهدافنا</h3>
+                        <p>توفير برامج تدريبية تخصصية بالتعاون مع كبرى الشركات العالمية، ودعم مبادرات التحول الرقمي وتنمية مهارات الشباب.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Training Programs Highlight -->
+            <div class="container mb-20">
+                <div class="section-header">
+                    <h2 class="section-title">المجالات التدريبية الرئيسية</h2>
+                    <p class="section-desc">يقدم المعهد مجموعة شاملة من البرامج والمصممة لتأهيل المتدربين لسوق العمل الحديث.</p>
+                </div>
+                <div class="programs-grid">
+                    <div class="program-card">
+                        <div class="program-header">شبكات الاتصالات والألياف الضوئية</div>
+                        <div class="program-body">
+                            <p>تدريب عملي مكثف على تقنيات الشبكات السلكية واللاسلكية، تركيب وصيانة شبكات الألياف الضوئية (Fiber Optics FTTx)، وإدارة البنية التحتية.</p>
+                            <button class="btn btn-outline btn-sm" data-view="courses-view">عرض الدورات المتاحة</button>
+                        </div>
+                    </div>
+                    <div class="program-card">
+                        <div class="program-header">الأمن السيبراني والدفاع الرقمي</div>
+                        <div class="program-body">
+                            <p>تخصصات احترافية في تحليل الثغرات، اختراق الأنظمة الأخلاقي، وحماية شبكات ومراكز البيانات الحيوية من الهجمات الرقمية.</p>
+                            <button class="btn btn-outline btn-sm" data-view="courses-view">عرض الدورات المتاحة</button>
+                        </div>
+                    </div>
+                    <div class="program-card">
+                        <div class="program-header">الذكاء الاصطناعي وتطوير البرمجيات</div>
+                        <div class="program-body">
+                            <p>مسارات متكاملة لبناء تطبيقات الويب الحديثة (Full Stack)، هندسة البرمجيات، وتعلم الآلة والذكاء الاصطناعي باستخدام بايثون.</p>
+                            <button class="btn btn-outline btn-sm" data-view="courses-view">عرض الدورات المتاحة</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Partner Academies Badges -->
+            <div class="container mb-20">
+                <div class="section-header">
+                    <h2 class="section-title">الأكاديميات الشريكة والشهادات الدولية</h2>
+                    <p class="section-desc">شراكات استراتيجية مع كبرى الشركات التكنولوجية العالمية لتوفير شهادات معتمدة دولياً.</p>
+                </div>
+                <div class="partners-container">
+                    <div class="partner-badge">Cisco Networking Academy</div>
+                    <div class="partner-badge">Huawei ICT Academy</div>
+                    <div class="partner-badge">AWS Academy</div>
+                    <div class="partner-badge">Red Hat Academy</div>
+                    <div class="partner-badge">Fiber Optics Association (FOA)</div>
+                    <div class="partner-badge">Palo Alto Networks</div>
+                </div>
+            </div>
+
+            <!-- Contact Section -->
+            <div id="contact-section" class="container mb-20">
+                <div class="section-header">
+                    <h2 class="section-title">تواصل معنا</h2>
+                    <p class="section-desc">نحن هنا للإجابة على استفساراتكم حول البرامج التدريبية وتفاصيل التسجيل.</p>
+                </div>
+                <div class="contact-wrapper">
+                    <form id="landing-contact-form" onsubmit="event.preventDefault(); alert('تم استلام رسالتك وسيتم التواصل معك قريباً');">
+                        <div class="contact-grid">
+                            <div class="form-group">
+                                <label for="contact-name">الاسم الكامل</label>
+                                <input type="text" id="contact-name" class="form-control" placeholder="أدخل اسمك الكريم" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="contact-email">البريد الإلكتروني</label>
+                                <input type="email" id="contact-email" class="form-control" placeholder="example@domain.com" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="contact-subject">موضوع الرسالة</label>
+                            <input type="text" id="contact-subject" class="form-control" placeholder="مثال: استفسار عن برنامج الألياف الضوئية" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="contact-message">الرسالة</label>
+                            <textarea id="contact-message" class="form-control" placeholder="اكتب تفاصيل استفسارك هنا..." required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary">إرسال الرسالة</button>
+                    </form>
+                    <div class="contact-info-box">
+                        <p><strong>الهاتف:</strong> [هاتف: 02-XXXXXXX]</p>
+                        <p><strong>العنوان:</strong> القرية الذكية / مدينة Nasr City - القاهرة، جمهورية مصر العربية</p>
+                        <p><strong>مواعيد التقديم والبدء:</strong> [تاريخ البدء: يحدد لاحقاً]</p>
+                        <p><strong>رسوم البرامج:</strong> [رسوم التدريب: مجاني بدعم الوزارة / يحدد لاحقاً]</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Courses Catalog List View -->
+        <section id="courses-view" class="view-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">دليل الدورات والبرامج التدريبية</h2>
+                    <p class="section-desc">تصفح قائمة البرامج المتاحة وسجل في الدورة المناسبة لمسارك المهني.</p>
+                </div>
+
+                <!-- Filter & Search Bar -->
+                <div class="filters-bar">
+                    <input type="text" id="course-search-input" class="form-control" placeholder="ابحث باسم الدورة أو الكلمات المفتاحية...">
+                    <select id="course-category-filter" class="form-control" style="max-width: 250px;">
+                        <option value="">جميع التخصصات</option>
+                        <option value="شبكات الاتصالات">شبكات الاتصالات</option>
+                        <option value="الأمن السيبراني">الأمن السيبراني</option>
+                        <option value="تطوير البرمجيات">تطوير البرمجيات</option>
+                        <option value="الذكاء الاصطناعي">الذكاء الاصطناعي</option>
+                        <option value="الحوسبة السحابية">الحوسبة السحابية</option>
+                    </select>
+                </div>
+
+                <!-- Dynamic Course Cards Grid -->
+                <div id="courses-grid-container" class="courses-grid">
+                    <!-- Dynamically populated via JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Course Detail View -->
+        <section id="course-detail-view" class="view-section">
+            <div class="container">
+                <div class="course-detail-container" id="course-detail-container">
+                    <!-- Dynamically populated via JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Auth View (Login & Register Tabs) -->
+        <section id="auth-view" class="view-section">
+            <div class="container">
+                <div class="auth-container">
+                    <div class="auth-tabs">
+                        <button id="tab-login-btn" class="auth-tab active">تسجيل الدخول</button>
+                        <button id="tab-register-btn" class="auth-tab">حساب جديد</button>
+                    </div>
+                    <div class="auth-form-content">
+                        <!-- Login Form -->
+                        <div id="login-form-container">
+                            <form id="login-form">
+                                <div class="form-group">
+                                    <label for="login-email">البريد الإلكتروني</label>
+                                    <input type="email" id="login-email" class="form-control" placeholder="example@domain.com" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="login-password">كلمة المرور</label>
+                                    <input type="password" id="login-password" class="form-control" placeholder="••••••••" required>
+                                </div>
+                                <button type="submit" class="btn btn-primary" style="width: 100%;">دخول</button>
+                            </form>
+                        </div>
+
+                        <!-- Register Form -->
+                        <div id="register-form-container" style="display: none;">
+                            <form id="register-form">
+                                <div class="form-group">
+                                    <label for="reg-fullname">الاسم الكامل</label>
+                                    <input type="text" id="reg-fullname" class="form-control" placeholder="مثال: أحمد محمود علي" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="reg-email">البريد الإلكتروني</label>
+                                    <input type="email" id="reg-email" class="form-control" placeholder="example@domain.com" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="reg-password">كلمة المرور</label>
+                                    <input type="password" id="reg-password" class="form-control" placeholder="••••••••" minlength="6" required>
+                                </div>
+                                <button type="submit" class="btn btn-accent" style="width: 100%;">إنشاء الحساب</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Student Dashboard View -->
+        <section id="student-dashboard-view" class="view-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">دوراتي التدريبية</h2>
+                    <p class="section-desc">متابعة طلبات الالتحاق والدورات المسجلة بحسابك.</p>
+                </div>
+                <div class="table-responsive">
+                    <table class="data-table" id="student-enrollments-table">
+                        <thead>
+                            <tr>
+                                <th>رقم الطلب</th>
+                                <th>اسم الدورة التدريبية</th>
+                                <th>التخصص</th>
+                                <th>مدة التدريب</th>
+                                <th>تاريخ البدء</th>
+                                <th>الرسوم</th>
+                                <th>حالة الطلب</th>
+                                <th>تاريخ التسجيل</th>
+                            </tr>
+                        </thead>
+                        <tbody id="student-enrollments-tbody">
+                            <!-- Dynamically populated via JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- Admin Dashboard View -->
+        <section id="admin-dashboard-view" class="view-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">لوحة إدارة النظام - NTI</h2>
+                    <p class="section-desc">إدارة البرامج التدريبية ومتابعة طلبات التقديم والالتحاق.</p>
+                </div>
+
+                <!-- Admin Section: Courses Management -->
+                <div class="d-flex justify-between align-center mb-20">
+                    <h3>قائمة الدورات التدريبية</h3>
+                    <button id="btn-open-add-course-modal" class="btn btn-primary">+ إضافة دورة جديدة</button>
+                </div>
+                <div class="table-responsive mb-20">
+                    <table class="data-table" id="admin-courses-table">
+                        <thead>
+                            <tr>
+                                <th>الرقم</th>
+                                <th>عنوان الدورة</th>
+                                <th>التخصص</th>
+                                <th>المدة</th>
+                                <th>الرسوم</th>
+                                <th>تاريخ البدء</th>
+                                <th>الإجراءات</th>
+                            </tr>
+                        </thead>
+                        <tbody id="admin-courses-tbody">
+                            <!-- Dynamically populated via JS -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Admin Section: All Enrollments Overview -->
+                <h3 class="mt-20 mb-20">طلبات الالتحاق الخاصة بالطلاب</h3>
+                <div class="table-responsive">
+                    <table class="data-table" id="admin-enrollments-table">
+                        <thead>
+                            <tr>
+                                <th>رقم الطلب</th>
+                                <th>اسم الطالب</th>
+                                <th>البريد الإلكتروني</th>
+                                <th>الدورة التدريبية</th>
+                                <th>التخصص</th>
+                                <th>تاريخ التسجيل</th>
+                                <th>الحالة</th>
+                            </tr>
+                        </thead>
+                        <tbody id="admin-enrollments-tbody">
+                            <!-- Dynamically populated via JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Admin Add/Edit Course Modal -->
+    <div id="course-modal" class="modal-backdrop">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modal-course-title-text">إضافة دورة جديدة</h3>
+                <button class="modal-close" id="course-modal-close">&times;</button>
+            </div>
+            <form id="course-form">
+                <input type="hidden" id="course-id-input" value="">
+                <div class="form-group">
+                    <label for="course-title-input">عنوان الدورة التدريبية</label>
+                    <input type="text" id="course-title-input" class="form-control" required placeholder="مثال: أساسيات شبكات سيسكو CCNA">
+                </div>
+                <div class="form-group">
+                    <label for="course-category-input">التخصص / التصنيف</label>
+                    <input type="text" id="course-category-input" class="form-control" required placeholder="مثال: شبكات الاتصالات / الأمن السيبراني">
+                </div>
+                <div class="form-group">
+                    <label for="course-duration-input">مدة التدريب</label>
+                    <input type="text" id="course-duration-input" class="form-control" required placeholder="مثال: 120 ساعة تدريبية">
+                </div>
+                <div class="form-group">
+                    <label for="course-price-input">ملاحظة الرسوم</label>
+                    <input type="text" id="course-price-input" class="form-control" required value="[رسوم التدريب: مجاني بدعم الوزارة / يحدد لاحقاً]">
+                </div>
+                <div class="form-group">
+                    <label for="course-dates-input">تاريخ بدء الدورة</label>
+                    <input type="text" id="course-dates-input" class="form-control" required value="[تاريخ البدء: يحدد لاحقاً]">
+                </div>
+                <div class="form-group">
+                    <label for="course-desc-input">وصف الدورة والمحتوى التدريبي</label>
+                    <textarea id="course-desc-input" class="form-control" required rows="4" placeholder="أدخل تفاصيل ومحاور الدورة..."></textarea>
+                </div>
+                <div class="d-flex justify-between gap-15 mt-20">
+                    <button type="submit" class="btn btn-primary" style="flex:1;">حفظ البيانات</button>
+                    <button type="button" class="btn btn-outline" id="course-modal-cancel" style="flex:1;">إلغاء</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h4>المعهد القومي للاتصالات NTI</h4>
+                    <p>صرح علمي وتدريبي متخخص في مجالات الاتصالات وتكنولوجيا المعلومات تابع لوزارة الاتصالات وتكنولوجيا المعلومات المصرية.</p>
+                    <p><strong>[شعار المعهد القومي للاتصالات NTI]</strong></p>
+                </div>
+                <div class="footer-col">
+                    <h4>روابط سريعة</h4>
+                    <ul>
+                        <li><a href="#" data-view="landing-view">الصفحة الرئيسية</a></li>
+                        <li><a href="#" data-view="courses-view">البرامج التدريبية المتاحة</a></li>
+                        <li><a href="#contact-section" data-view="landing-view">التواصل والاستفسارات</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>معلومات الاتصال</h4>
+                    <p><strong>الهاتف:</strong> [هاتف: 02-XXXXXXX]</p>
+                    <p><strong>المواعيد:</strong> [تاريخ البدء: يحدد لاحقاً]</p>
+                    <p><strong>تكلفة التدريب:</strong> [رسوم التدريب: مجاني بدعم الوزارة / يحدد لاحقاً]</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; جميع الحقوق محفوظة لـ المعهد القومي للاتصالات NTI - جمهورية مصر العربية.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Frontend JS Modules -->
+    <script src="/static/js/api.js"></script>
+    <script src="/static/js/app.js"></script>
+</body>
+</html>
