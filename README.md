@@ -2,8 +2,7 @@
 
 A small coding agent that splits a website spec into a DAG of tasks, runs each
 task with an LLM subagent, then tests the result inside a Docker sandbox.
-The `site/` folder holds a training website for NTI built with it, with some
-manual fixes.
+The `site/` folder holds a training website for NTI built with it.
 
 > Educational project. Not an official NTI website; some content is placeholder
 > or AI-generated and has not been verified.
